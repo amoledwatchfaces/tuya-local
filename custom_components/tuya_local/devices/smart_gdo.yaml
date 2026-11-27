@@ -1,0 +1,68 @@
+name: Garage Door Opener
+products:
+  - id: 0000002lbv
+    model: Smart GDO
+
+entities:
+  - entity: cover
+    class: curtain
+
+    dps:
+      # 🎮 Ovládanie
+      - id: 101
+        name: control
+        type: string
+        mapping:
+          - dps_val: open
+            value: open
+          - dps_val: close
+            value: close
+          - dps_val: stop
+            value: stop
+
+      # 📍 Pozícia
+      - id: 102
+        name: position
+        type: integer
+        unit: "%"
+        range:
+          min: 0
+          max: 100
+
+      # 🚦 Stav
+      - id: 107
+        name: state
+        type: string
+        mapping:
+          - dps_val: opened
+            value: open
+          - dps_val: closed
+            value: closed
+          - dps_val: opening
+            value: opening
+          - dps_val: closing
+            value: closing
+          - dps_val: partial_opening
+            value: open
+
+  # 💡 LED
+  - entity: switch
+    name: LED
+    category: config
+    icon: "mdi:lightbulb"
+
+    dps:
+      - id: 105
+        name: switch
+        type: boolean
+
+  # ⚠️ Chyby (raw)
+  - entity: sensor
+    name: Error Code
+    class: enum
+    icon: "mdi:alert"
+
+    dps:
+      - id: 108
+        name: fault
+        type: integer
